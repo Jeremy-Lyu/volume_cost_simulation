@@ -12,7 +12,8 @@
 | [`lab/`](lab/) | 权重扫描、压力测试、情景分析和生成配置包。不在默认入口上 |
 | [`diagrams/`](diagrams/) | 结构图和结果图 |
 | [`docs_build/`](docs_build/) | 由说明生成 Word。检查命令是 `docs_build/doc_check.py` |
-| `data/`、`plants/` | 示例配置包，以及 DEMO_B、FULL_COST、MARGIN_DEMO |
+| `data/`、`plants/` | 示例配置包，以及 DEMO_B、FULL_COST、MARGIN_DEMO；`TZ_KNOWLEDGE_DRAFT` 为知识草稿（不可求解） |
+| `knowledge/`、`knowledge_bridge.py` | 挂接 `VCS/vcs-knowledge`；灌数门禁与涂装启停算术样例 |
 | `workbench/` | 决策卡、网页、本地规则对话 |
 | `tests/` | 回归 |
 
@@ -28,6 +29,7 @@
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 .venv/bin/python plant_check.py          # 先检查 data/ 的结构和规则
+.venv/bin/python knowledge_bridge.py plants/TZ_KNOWLEDGE_DRAFT   # 知识草稿门禁（源在 VCS/vcs-knowledge）
 .venv/bin/python run.py                  # 基准 + 需求±10% + 电价+20% + 工资+5%
 .venv/bin/python -m workbench.api --scenario 旺季冲量
 .venv/bin/streamlit run workbench/app.py --server.headless true --server.port 8501
@@ -70,7 +72,8 @@ python3 -m venv .venv
 | `workbench/` | 决策卡、网页、中文对话 |
 | `strategies.py` | 三种策略和蒙特卡洛 |
 | `lab/stress_test.py` | 场景库、焊装停线扫描 |
-| `plant_check.py`、`run_plant.py` | 换配置包检查并求解 |
+| `plant_check.py`、`run_plant.py` | 换配置包检查并求解；草稿阻断时 L0，`run_plant` 会停 |
+| `knowledge_bridge.py` | 挂接 `VCS/vcs-knowledge`：溯源门禁、涂装启停算术样例（不进目标） |
 | `weekly.py` | 周序列。默认不改月模型，`--apply` 才回写并重解一次 |
 
 能源分项的参数表在 `data/tou_*.csv`、`shift_times.csv`、`shop_energy.csv`、`energy_config.json`。按天参数在 `data/daily_config.json`。尚未确认的假设在 `data/假设登记表.md`。

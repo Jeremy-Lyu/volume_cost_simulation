@@ -62,7 +62,15 @@ def check(base):
             with open(p, encoding="utf-8") as f: hdr = next(csv.reader(f))
             miss = [c for c in cols if c not in hdr]
         add("结构", fn, "FAIL" if miss else "PASS", f"缺字段 {miss}" if miss else "")
-    if any(r[2] == "FAIL" for r in res): return plant, res
+    def _attach_knowledge():
+        try:
+            from knowledge_bridge import check_pack_knowledge
+            res.extend(check_pack_knowledge(base))
+        except Exception as e:
+            add("知识灌数", "knowledge_bridge", "WARN", str(e))
+    if any(r[2] == "FAIL" for r in res):
+        _attach_knowledge()
+        return plant, res
     shops = plant["shops"]
     add("版本", "核心版本兼容", "PASS" if plant["core_version"] in CORE_SUPPORTED else "FAIL", plant["core_version"])
     g = {r["key"]: r["value"] for r in rd(base, "global_params.csv")}
@@ -148,10 +156,14 @@ def check(base):
         add("规则", "碳配额与碳单价成对启用", "FAIL", "co2_per_unit/carbon_price 已启用，carbon_cost_per_unit 应置 0 避免重复计")
     else:
         add("规则", "碳配额与碳单价成对启用", "PASS", "")
+    _attach_knowledge()  # 源在 VCS/vcs-knowledge；仅草稿包写出知识门禁项
     return plant, res
 
 def readiness(res):
-    """就绪度（示例口径 ⚠）：L0 缺核心文件；L1 结构齐；L2 完整性+规则通过；L3 有实际数据可回测"""
+    """就绪度（示例口径 ⚠）：L0 缺核心文件；L1 结构齐；L2 完整性+规则通过；L3 有实际数据可回测。
+    Knowledge 草稿若仍有 BLOCKED/FAIL，压到 L0，禁止当成可出数包。"""
+    if any(r[0] == "知识灌数" and r[2] in ("FAIL", "BLOCKED") for r in res):
+        return "L0 知识草稿：阻断未关闭，不可对外出数（见 VCS/vcs-knowledge 灌数清单）"
     f = lambda cats: all(r[2] != "FAIL" for r in res if r[0] in cats)
     if not f({"结构"}): return "L0 未就绪：核心参数表不齐"
     if not f({"版本", "完整性", "规则"}): return "L1 结构就绪：参数表齐，但有缺口或规则不通过"
@@ -159,12 +171,16 @@ def readiness(res):
     return "L3 可回测：可以跑模型并做历史回测对账"
 
 def main(base):
-    plant, res = check(base); lv = readiness(res); pid = plant.get("plant_id", os.path.basename(base))
+    plant, res = check(base); lv = readiness(res)
+    folder = os.path.basename(os.path.abspath(base))
+    pid = plant.get("plant_id", folder)
+    # plants/ 下用目录名写 readiness，避免草稿 plant_id 与示例 TZ 互相覆盖
+    out_id = folder if os.path.basename(os.path.dirname(os.path.abspath(base))) == "plants" else pid
     lines = [f"# 工厂配置包检查：{pid}（{plant.get('plant_name','')}）", "", f"- 配置包：`{os.path.relpath(base, HERE)}`",
              f"- 核心版本：{plant.get('core_version')}　配置版本：{plant.get('config_version')}", f"- **就绪度：{lv}**", "",
              "| 类别 | 检查项 | 结果 | 说明 |", "|:--|:--|:--|:--|"] + [f"| {c} | {i} | {ok} | {m} |" for c, i, ok, m in res]
     os.makedirs(os.path.join(HERE, "output"), exist_ok=True)
-    open(os.path.join(HERE, "output", f"readiness_{pid}.md"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
+    open(os.path.join(HERE, "output", f"readiness_{out_id}.md"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
     print("\n".join(lines)); return lv
 
 if __name__ == "__main__":

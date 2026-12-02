@@ -1,0 +1,7 @@
+stub_file,status,source,business_file,note
+calendar.csv,FILLED,13-核心数据/core/structured/calendar_plant_month.csv,5.1.1 Calendar.xlsx,厂级 workdays；policy CAL-PRIMARY
+capacity_limit_DRAFT.csv,DRAFT_NOT_FOR_SOLVE,jph_cap_long 5.4.3 Jan combo,5.4.3 工厂产能限制清单.xlsx,Q11 未裁定
+demand.csv,BLOCKED,,(missing),G08
+jph_options.csv,BLOCKED,TF1旁证不足,TF1 / 线平衡,缺 heads/run_kw 档表
+global_params.csv,BLOCKED,,5.9 / 5.5,维度不匹配或 G01
+shift_options.csv,BLOCKED,shift_pattern_intervals,5.3.2,结构不同

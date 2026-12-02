@@ -1,0 +1,21 @@
+{
+  "plant_id": "TZ_KNOWLEDGE_DRAFT",
+  "plant_name": "台州【待确认Q05】— Knowledge 草稿包，非示例实绩包",
+  "shops": [
+    "STP",
+    "BIW",
+    "PNT",
+    "TCF"
+  ],
+  "shop_names": {
+    "STP": "Stamping",
+    "BIW": "BIW",
+    "PNT": "Paint",
+    "TCF": "TCF"
+  },
+  "core_version": "core-1.0",
+  "config_version": "TZ-cfg-2026.12-DRAFT-from-knowledge",
+  "owner": "【待确认】",
+  "note": "由 vcs-knowledge 生成；数据版本 VER-BASE-TZ-2026.12；不可直接当作工厂实绩；阻断字段见同目录 *.BLOCKED.md",
+  "knowledge_source": "14-VCS映射/business_to_vcs_map.csv"
+}

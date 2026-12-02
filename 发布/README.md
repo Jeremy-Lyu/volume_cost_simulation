@@ -27,6 +27,7 @@
 | [工厂改数与重算指南.md](工厂改数与重算指南.md) | 字段和核对项 |
 | [../v5.2/data/假设登记表.md](../v5.2/data/假设登记表.md) | 业务假设。标 ⚠ 的还没确认 |
 | [../v5.2/data/](../v5.2/data/) | 基数。来源对照在 `data_source_map.csv` |
+| [从Knowledge灌数.md](从Knowledge灌数.md) | 业务知识在 `VCS/vcs-knowledge`；草稿 L0 门禁、口径差、灌数步骤 |
 
 ### 公式、现状、命令
 

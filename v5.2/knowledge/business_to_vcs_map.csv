@@ -1,0 +1,22 @@
+vcs_param,vcs_table_field,business_source_table,business_field_or_packet,mapping_status,gap_or_note,owner_hint
+JPH档,jph_options.csv:jph,5.12.1 / 5.4.3 + TF1旁证,13-核心数据/core/jph_cap.csv + ie_balance_index.csv,部分,权威表冲突等Q11；TF1仅旁证不直接给档位表,IE
+每班定员,jph_options.csv:heads_per_shift,TF1 / SAM,ie_balance_index.csv (Performance等),缺正式导出,无 heads_per_shift 正式表；【待确认】,IE
+运行功率,jph_options.csv:run_kw,5.5.1.4 / 设备台账,energy_baseline_per_hr.csv,弱映射,业务模板是 kWh/h 基准非铭牌 kW；【待确认】,设备/能源
+每班有效小时,shift_options.csv:eff_hours_per_shift,5.3.2,master/shift_pattern_map.csv,部分,有 EffHrs→Pattern；无 Shop×Mth 排班值,IE/计划
+夜班补贴,global_params.csv:night_allowance_per_head_night,5.10.2.2 / 5.10.2.1,meal_snack_allowance.csv,部分,5.10.2.1 MISSING（Q12）,HR
+福利社保系数,global_params.csv:burden_rate,(无对应基础输入),(none),来源缺表,不在本批 5.x 模板,HR
+工资,global_params.csv:wage_per_head_month,5.9.2.1,fix_cost_rate.csv,部分,业务为多类别费率矩阵，非单一月薪标量,HR
+加班单价,派生自 wage/std_hours/ot_multiplier,5.9.2.2 + 5.11.3,var_cost_rate.csv,阻断,Var Cost Rate 内容异常 G01,HR
+电价,global_params.csv:elec_price / tou_*.csv,5.5.1.2,energy_unit_price.csv,部分,业务按 Pattern×状态×月；VCS 为 TOU 或单一电价,能源
+工作日,calendar.csv:workdays,5.1.1,calendar_days.csv metric=Days,可用厂级,Shop级缺；双日历等Q10,计划
+产能上限,capacity_limit.csv:cap,5.4.3 / 5.12.1,jph_cap.csv,冲突双写,等Q11定权威,IE
+需求,demand.csv:demand,正式产量计划（缺）,calendar_days.csv Cars_text,阻断/弱旁证,Cars文本非正式需求 G08,计划
+缓存上限,shop_params.csv:buffer_cap,(无), (none),来源缺表,本批基础输入无缓存表,物流
+制造费用固定,shop_params.csv OH相关,5.6.1.1,oh_baseline.csv,部分,固定/变动混用【待确认】,财务
+班车,可选/科目,5.7.2.1,bus_cost_rate.csv,部分,缺人次驱动量 G21,财务/HR
+涂装启停,shop_energy / energy层,5.5.1.1+5.5.1.4,energy_turnonoff_hours + baseline,部分可映射,Factor #CIRCLE@ 阻断金额,能源
+调整系数,无直接同名表,5.5.1.3,energy_adjust_factor_usable + quarantine,隔离,主车间不可用,能源
+人数/FTE,labor相关,5.8,fte_headcount.csv,阻断,G03,HR
+夜班人数,labor_flex / 定员旁证,5.9.2.3,night_manning.csv,部分,Shop名单与主数据不一致处见 shop_master,HR
+车间编码,plant.json shops,Shop主数据,master/shop_master.csv vcs_shop_code,部分,仅 STP/BIW/PNT/TCF 有码；其余待确认,计划/IE
+CostCenter,无直接表,Line matrix + TF1,cc_line_shop_candidate.csv,待挂接,【推测】Shop 候选,IE

@@ -2,6 +2,12 @@
 
 > 每次修改记一条：日期、改了什么、为什么、影响哪些结果、测试状态。只改 CSV 的工厂参数不必写这里，写在 `data/假设登记表.md`，步骤见 `发布/工厂改数与重算指南.md`。改了公式并确认新口径之后，才 `python3 golden.py --update`，并在下面加一条。全部数字为示例数据，⚠ = 暂定参数。
 
+## v5.2 — 2026-12-02 挂接 VCS/vcs-knowledge 灌数门禁
+
+- **改了什么**：知识源固定为 `VCS/vcs-knowledge`。新增 `knowledge_bridge.py`（解析知识根、`source_trace` 门禁、涂装启停算术样例）。`plant_check` 对草稿包写出「知识灌数」项，阻断未关闭则就绪度 **L0 知识草稿**；`plants/` 下 readiness 按目录名落盘，避免覆盖示例 `TZ`。镜像 `plants/TZ_KNOWLEDGE_DRAFT/`。阅读入口同步： [发布/从Knowledge灌数.md](../发布/从Knowledge灌数.md)、模型卡、设计说明、术语（就绪度/草稿）、结果契约、改数指南、发布准备、项目总览。
+- **没改**：求解目标、约束、示例 `data/`、golden。未把厂级数灌进示例包；未把业务开关机公式接入 `energy.py`。
+- **测试**：`tests/test_knowledge_bridge.py`。
+
 ## v5.2 — 2026-11-17 闭环定位、结果契约与工程收口
 
 - **改了什么**：首页和 [发布/闭环中的位置.md](../发布/闭环中的位置.md) 写明本仓库是测算引擎，不是看板，也不是多 Agent。工作台每次写出决策卡同名的 JSON 快照（`run_record.py`，schema `vcs_run/0.1`）。字段说明在 [发布/样例/结果契约.md](../发布/样例/结果契约.md)。`pytest.ini` 只扫 `tests/`；`lab/mode_constraints_demo.py` 不再在收集阶段求解。缓存哈希计入 `solve_meta.py`，并把空线程与 1 线程视为同一有效值。按天输出目录改为 `output/daily/`。样例增加 14 天合成排法表。

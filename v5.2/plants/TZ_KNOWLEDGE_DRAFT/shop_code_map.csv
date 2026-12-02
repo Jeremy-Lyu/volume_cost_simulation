@@ -1,0 +1,14 @@
+business_shop,vcs_shop_code,in_vcs_core_four,gap_note
+Stamping,STP,Y,全链覆盖
+BIW,BIW,Y,全链覆盖
+Paint,PNT,Y,全链覆盖
+TCF,TCF,Y,5.12.1 中 TCF 是输入驱动，不是被限车间；其余链全覆盖
+Battery,,N,无 5.4.3/5.12.1 产能上限
+PSC,,N,无 5.4.3/5.12.1 产能上限
+Quality,,N,无 5.4.3/5.12.1 产能上限
+PE,,N,无 5.4.3/5.12.1 产能上限
+Admin,,N,Pattern 缺失；Prod Hrs 为模块三外部输入，不是公式
+CC,,N,无 5.4.3/5.12.1 产能上限
+EDU,,N,仅 5.9.2.1 固定费率；无夜班/Prod Hrs/OT/产能
+Casting,,N,无 5.9.2.1 固定费率、无 5.9.2.3 夜班人力、无产能上限
+GMO,,N,无 5.9.2.1 固定费率、无 5.9.2.3 夜班人力、无产能上限
